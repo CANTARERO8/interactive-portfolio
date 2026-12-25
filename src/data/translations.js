@@ -67,7 +67,7 @@ export const staticTranslations = {
     "drawer.seq_tab": "SEQUENTIAL FLOW",
     "drawer.perf_tab": "LATENCY TELEMETRY",
     "drawer.resource_tab": "RESOURCE EFFICIENCY",
-    "drawer.repo_link": "PROPRIETARY REPOSITORY",
+    "projects.demo": "Open demo",
     "hud.title": "PERFORMANCE MONITOR",
     "hud.overclock_btn": "PERFORMANCE MODE",
     "hud.overclock_btn_active": "STANDARD MODE",
@@ -144,7 +144,7 @@ export const staticTranslations = {
     "drawer.seq_tab": "FLUJO SECUENCIAL",
     "drawer.perf_tab": "TELEMETRÍA DE LATENCIA",
     "drawer.resource_tab": "EFICIENCIA DE RECURSOS",
-    "drawer.repo_link": "REPOSITORIO PRIVADO",
+    "projects.demo": "Abrir demo",
     "hud.title": "MONITOR DE RENDIMIENTO",
     "hud.overclock_btn": "MODO RENDIMIENTO",
     "hud.overclock_btn_active": "MODO ESTÁNDAR",
@@ -660,6 +660,26 @@ export const projectsDataEN = [
     "slug": "10-sistema-fotos",
     "diagramSvg": "/diagrams/10-sistema-fotos-en.svg",
     "diagramPng": "/diagrams/10-sistema-fotos-en.png"
+  },
+  {
+    "id": "11",
+    "title": "Overture",
+    "sub": "Compare prices and see the stage from your seat in a 3D theater.",
+    "category": "INTERACTIVE 3D THEATER",
+    "challenge": "Is a seat near the front worth twice the price of one in the back row? A seating chart shows the distance, but it leaves out the viewing angle and the people sitting in front of you.",
+    "solution": "The 2D map and 3D theater share the same seat coordinates and prices. Pick a seat and the camera moves to eye level as the audience and pianist appear. The field of view stays the same when you switch seats, so you can compare the actual angles.",
+    "metrics": [
+      { "num": "240", "label": "Seats" },
+      { "num": "12", "label": "Rows" },
+      { "num": "1.23 m", "label": "Eye height" },
+      { "num": "2", "label": "Languages" }
+    ],
+    "techs": ["Vue 3", "TypeScript", "Three.js", "GSAP", "WebGL 2", "Vite"],
+    "roi": [
+      "Switch between available seats in a row without interrupting the recital.",
+      "Explore the map in English or Spanish using a keyboard, mouse or touch screen.",
+      "Check prices and availability on the 2D map even when WebGL 2 is unavailable."
+    ]
   }
 ];
 
@@ -1168,5 +1188,25 @@ export const projectsDataES = [
     "slug": "10-sistema-fotos",
     "diagramSvg": "/diagrams/10-sistema-fotos-es.svg",
     "diagramPng": "/diagrams/10-sistema-fotos-es.png"
+  },
+  {
+    "id": "11",
+    "title": "Overture",
+    "sub": "Compara el precio y la vista desde tu butaca en un teatro 3D.",
+    "category": "TEATRO 3D INTERACTIVO",
+    "challenge": "¿Vale la pena pagar el doble por sentarse cerca del escenario? Un plano muestra la distancia, pero deja fuera el ángulo de visión y las personas que se sientan delante.",
+    "solution": "El plano 2D y la sala 3D comparten las coordenadas y el precio de cada butaca. Al elegir una, la cámara baja a la altura de los ojos y aparecen el público y el pianista. El campo de visión se mantiene al cambiar de asiento para poder comparar los ángulos.",
+    "metrics": [
+      { "num": "240", "label": "Butacas" },
+      { "num": "12", "label": "Filas" },
+      { "num": "1,23 m", "label": "Altura de los ojos" },
+      { "num": "2", "label": "Idiomas" }
+    ],
+    "techs": ["Vue 3", "TypeScript", "Three.js", "GSAP", "WebGL 2", "Vite"],
+    "roi": [
+      "Compara las butacas disponibles de una misma fila sin interrumpir el recital.",
+      "Explora el plano en español o inglés con teclado, ratón o pantalla táctil.",
+      "Consulta precios y disponibilidad en el plano 2D incluso en dispositivos sin WebGL 2."
+    ]
   }
 ];

@@ -364,7 +364,19 @@
           <div class="section-header">
             <h2 class="mono sm" data-i18n="projects.title">CONSTRUCTED SYSTEMS</h2>
           </div>
-          <div class="project-carrusel" id="projects-rows-container">
+          <div class="project-carrusel" id="projects-rows-container" data-lenis-prevent>
+            <article class="project-row project-featured" data-project="10">
+              <img src="./overture.jpg" width="1280" height="536" alt="" decoding="async">
+              <div class="project-info-group">
+                <h3><button type="button" class="project-name" aria-controls="project-details-drawer">Overture</button></h3>
+                <span class="project-category-sub">Compara el precio y la vista desde tu butaca en un teatro 3D.</span>
+                <span class="project-stack mono">Vue 3 · TypeScript · Three.js · GSAP</span>
+              </div>
+              <div class="project-links">
+                <a href="https://cantarero8.github.io/Overture/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.demo">Abrir demo</span> ↗</a>
+                <a href="https://github.com/CANTARERO8/Overture" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
             
             <div class="project-row" data-project="0">
               <span class="project-num">01</span>
@@ -907,6 +919,7 @@
             <span class="drawer-num mono" id="drawer-num">01</span>
             <span class="drawer-category mono sm" id="drawer-category">ERP & SYSTEMS DEVELOPMENT</span>
             <h2 class="drawer-title" id="drawer-title">Banco Sangre ERP</h2>
+            <div id="drawer-project-links"></div>
           </div>
           <div class="drawer-body">
             <div class="drawer-section">
@@ -973,11 +986,6 @@
               <div class="drawer-roi-card" id="drawer-roi">
                 
               </div>
-            </div>
-            <div class="drawer-footer">
-              <a href="https://github.com/CANTARERO8" target="_blank" rel="noopener noreferrer" class="drawer-action-link" id="drawer-github-link" data-i18n="drawer.repo_link">
-                REPOSITORIO PRIVADO
-              </a>
             </div>
           </div>
         </div>

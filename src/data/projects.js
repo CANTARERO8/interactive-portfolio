@@ -88,5 +88,14 @@ export const projects = [
     techs: ["Laravel 12", "Vue 3", "Tailwind v4", "Cloudflare R2"],
     link: "https://github.com/CANTARERO8",
     color: "#c084fc"
+  },
+  {
+    id: 10,
+    title: "Overture",
+    category: "3D Theater Seat Preview",
+    description: "Teatro 3D interactivo para comparar el precio y la vista del escenario desde cada butaca.",
+    techs: ["Vue 3", "TypeScript", "Three.js", "GSAP"],
+    link: "https://github.com/CANTARERO8/Overture",
+    color: "#f4d39a"
   }
 ];

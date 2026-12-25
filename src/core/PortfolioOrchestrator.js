@@ -283,7 +283,8 @@ export class PortfolioOrchestrator {
         document.body.classList.remove('hovering-link');
       });
       
-      row.addEventListener('click', () => {
+      row.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
         this.soundManager.playChirp();
         const projIdx = parseInt(row.getAttribute('data-project'), 10);
         this.openDrawer(projIdx);
@@ -314,6 +315,7 @@ export class PortfolioOrchestrator {
     if (!data) return;
 
     if (!isLangSwitch) {
+      this.drawer.querySelector('.drawer-scroll-area').scrollTop = 0;
       this.soundManager.playDrawerSweep(true);
     }
     
@@ -322,15 +324,21 @@ export class PortfolioOrchestrator {
     document.getElementById('drawer-title').innerText = data.title;
     document.getElementById('drawer-challenge').innerText = data.challenge;
     document.getElementById('drawer-solution').innerText = data.solution;
-    document.getElementById('drawer-architecture').innerText = data.architecture;
+    document.getElementById('drawer-architecture').innerText = data.architecture || '';
+
+    const links = document.querySelector(`.project-row[data-project="${index}"] .project-links`);
+    const drawerLinks = document.getElementById('drawer-project-links');
+    drawerLinks.replaceChildren();
+    if (links) drawerLinks.appendChild(links.cloneNode(true));
     
     const svgContainer = document.getElementById('drawer-architecture-svg');
     if (svgContainer) {
+      svgContainer.closest('.drawer-section').hidden = !data.svg;
       svgContainer.innerHTML = data.svg || '';
     }
 
     const downloadLink = document.getElementById('drawer-diagram-download');
-    if (downloadLink) {
+    if (downloadLink && data.svg) {
       downloadLink.href = data.diagramSvg || `/diagrams/${data.slug}-${this.currentLang}.svg`;
       downloadLink.setAttribute('download', `${data.slug || 'blueprint'}-${this.currentLang}.svg`);
     }
@@ -346,6 +354,7 @@ export class PortfolioOrchestrator {
     
     const statsContainer = document.getElementById('drawer-stats-svg');
     if (statsContainer) {
+      statsContainer.closest('.drawer-section').hidden = !data.statsSvg;
       statsContainer.innerHTML = data.statsSvg || '';
     }
     
@@ -402,11 +411,6 @@ export class PortfolioOrchestrator {
     }
     
     this.resetDrawerTabs();
-    
-    const gitLink = document.getElementById('drawer-github-link');
-    if (gitLink) {
-      gitLink.style.display = 'none';
-    }
     
     this.drawer.classList.add('active');
     

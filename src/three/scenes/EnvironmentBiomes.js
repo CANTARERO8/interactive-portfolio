@@ -887,7 +887,7 @@ export class EnvironmentBiomes {
         statusBar,
         baseAngle: (projectIndex / projectDisplays.length) * Math.PI * 2,
         radius: projectIndex % 2 === 0 ? 9.25 : 11.15,
-        baseY: moduleHeights[projectIndex],
+        baseY: moduleHeights[projectIndex % moduleHeights.length],
         phase: projectIndex * 0.79,
         orbitSpeed: 0.052
       });
